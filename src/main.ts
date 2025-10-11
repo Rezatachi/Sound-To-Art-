@@ -9,8 +9,8 @@ function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
 addEventListener("resize", resize); resize();
 
 // UI readouts
-const pillAmp = document.getElementById("pill-amp") as HTMLSpanElement;
-const pillHz  = document.getElementById("pill-hz") as HTMLSpanElement;
+const pillAmpValue = document.getElementById("pill-amp-value") as HTMLSpanElement;
+const pillHzValue  = document.getElementById("pill-hz-value") as HTMLSpanElement;
 
 // app state
 let running = false;
@@ -78,8 +78,8 @@ function frame(tNow: number) {
   smoothHz  = hz > 0 ? (smoothHz + hzAlpha * (hz - smoothHz)) : smoothHz * 0.99;
 
   // update UI readouts
-  if (pillAmp) pillAmp.textContent = `amp: ${smoothAmp.toFixed(2)}`;
-  if (pillHz)  pillHz.textContent  = `hz: ${smoothAmp > 0 ? Math.round(smoothHz) : 0}`;
+  if (pillAmpValue) pillAmpValue.textContent = smoothAmp.toFixed(2);
+  if (pillHzValue)  pillHzValue.textContent  = smoothAmp > 0 ? Math.round(smoothHz).toString() : "0";
 
   const s: FrameState = {
     t, dt,
