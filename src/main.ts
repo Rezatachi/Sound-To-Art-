@@ -1,0 +1,102 @@
+import { renderer } from "./renderer";
+import { setupUI } from "./ui";
+import { AudioEngine } from "./audio";
+import type { RenderMode, Palette, FrameState } from "./types";
+
+const canvas = document.getElementById("canvas") as HTMLCanvasElement;
+const ctx = canvas.getContext("2d")!;
+function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+addEventListener("resize", resize); resize();
+
+// UI readouts
+const pillAmp = document.getElementById("pill-amp") as HTMLSpanElement;
+const pillHz  = document.getElementById("pill-hz") as HTMLSpanElement;
+
+// app state
+let running = false;
+const audio = new AudioEngine();
+let mode: RenderMode = "lissajous";
+let palette: Palette = "neon";
+let noiseGate = 0.08; // 8% matches your default UI
+let sensitivity = 1.0;  // scales amplitude response
+let fadeStrength = 0.6; // 0..1
+let last = performance.now() / 1000;
+let needsClear = false;
+
+setupUI({
+  onStart: () => { running = true; audio.start(); },
+  onStop:  () => { running = false; audio.stop(); },
+  onSave:  () => {
+    const a = document.createElement("a");
+    a.download = `sound-to-art_${new Date().toISOString().replace(/[:.]/g,"-")}.png`;
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+  },
+  onClear: () => {
+    // immediate clear so it works even when not running
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // reset smoothers so the next frame starts fresh
+    smoothAmp = 0;
+    smoothHz = 0;
+    // also request a one-frame clear in render path when running
+    needsClear = true;
+  },
+  setNoiseGate: (v) => (noiseGate = v),
+  setMode: (m) => (mode = m),
+  setPalette: (p) => (palette = p),
+  setSensitivity: (v) => (sensitivity = v),
+  setFadeStrength: (v) => (fadeStrength = v)
+});
+
+// simple EMA smoothers so visuals are steady
+let smoothHz = 0;
+let smoothAmp = 0;
+const hzAlpha = 0.18;
+const ampAlpha = 0.35;
+
+// Pull a single audio frame from the engine (returns zeros if engine gated/idle)
+function getLiveAudio(): { hz: number; amp: number } {
+  const frame = audio.sample(noiseGate);
+  if (!frame) return { hz: 0, amp: 0 };
+  return { hz: frame.dominantHz, amp: frame.rms };
+}
+
+function frame(tNow: number) {
+  requestAnimationFrame(frame);
+  const t = tNow / 1000;
+  const dt = Math.min(0.05, t - last);
+  last = t;
+
+  if (!running) return;
+
+  const { hz, amp } = getLiveAudio();
+  const gatedAmp = amp < noiseGate ? 0 : amp;
+  const responsiveAmp = Math.min(1, gatedAmp * sensitivity);
+
+  // smooth
+  smoothAmp = smoothAmp + ampAlpha * (responsiveAmp - smoothAmp);
+  smoothHz  = hz > 0 ? (smoothHz + hzAlpha * (hz - smoothHz)) : smoothHz * 0.99;
+
+  // update UI readouts
+  if (pillAmp) pillAmp.textContent = `amp: ${smoothAmp.toFixed(2)}`;
+  if (pillHz)  pillHz.textContent  = `hz: ${smoothAmp > 0 ? Math.round(smoothHz) : 0}`;
+
+  const s: FrameState = {
+    t, dt,
+    hz: smoothAmp > 0 ? smoothHz : 0, // zero hz if silent
+    amp: smoothAmp,
+    width: canvas.width,
+    height: canvas.height,
+    mode,
+    palette,
+    clearNow: needsClear,
+    sensitivity,
+    fadeStrength
+  };
+
+  renderer.render(ctx, s);
+
+  // consume one-frame clear
+  needsClear = false;
+}
+requestAnimationFrame(frame);

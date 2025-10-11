@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <link rel="stylesheet" href="/src/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sound-to-art</title>
+</head>
+<body>
+  <div id="app">
+    <div id="ui">
+      <!-- Primary actions -->
+      <button id="btn-start">Start Mic</button>
+      <button id="btn-stop" disabled>Stop</button>
+      <button id="btn-save" disabled>Save PNG</button>
+      <button id="btn-clear">Clear</button>
+
+      <!-- Mode / Palette selects styled like buttons -->
+      <select id="mode" class="ui-select" aria-label="Render mode">
+        <option value="lissajous">Lissajous</option>
+        <option value="harmonograph">Harmonograph</option>
+        <option value="wave-ribbons">Wave Ribbons</option>
+      </select>
+
+      <select id="palette" class="ui-select" aria-label="Color palette">
+        <option value="neon">Neon</option>
+        <option value="pastel">Pastel</option>
+        <option value="mono">Monochrome</option>
+        <option value="complementary">Complementary</option>
+        <option value="triadic">Triadic</option>
+      </select>
+
+      <!-- Sliders as button-like pills -->
+      <label class="ui-pill" for="noise">
+        Noise Gate
+        <span id="noise-value" class="tag">08%</span>
+        <input id="noise" type="range" min="0" max="100" value="8" />
+      </label>
+
+      <label class="ui-pill" for="sensitivity">
+        Sensitivity
+        <span id="sens-value" class="tag">1.00×</span>
+        <input id="sensitivity" type="range" min="50" max="200" value="100" />
+      </label>
+
+      <label class="ui-pill" for="fade">
+        Fade
+        <span id="fade-value" class="tag">0.60</span>
+        <input id="fade" type="range" min="0" max="100" value="60" />
+      </label>
+
+      <!-- Live readouts (pills) -->
+      <span class="ui-pill" id="pill-amp">
+        amp <span class="tag" id="pill-amp-value">0.00</span>
+      </span>
+      <span class="ui-pill" id="pill-hz">
+        hz <span class="tag" id="pill-hz-value">0</span>
+      </span>
+    </div>
+
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

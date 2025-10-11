@@ -1,0 +1,143 @@
+/* ========== Global Base ========== */
+:root {
+  color-scheme: dark;
+  --btn-bg: #111;
+  --btn-fg: #fff;
+  --btn-border: rgba(255,255,255,.14);
+  --btn-radius: 9999px;
+  --btn-pad-y: .55rem;
+  --btn-pad-x: .9rem;
+  --btn-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 2px 8px rgba(0,0,0,.25);
+  --btn-hover-bg: #161616;
+  --focus-ring: 0 0 0 2px color-mix(in oklab, #6cf 60%, transparent);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #app { height: 100%; margin: 0; }
+
+body {
+  background: #0b0b0b;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ========== UI Panel ========== */
+#ui {
+  position: fixed;
+  inset: 12px auto auto 12px;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: rgba(20, 20, 20, .6);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font: 12px system-ui, sans-serif;
+  color: #eaeaea;
+}
+
+/* Buttons */
+button {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #151515;
+  color: #eaeaea;
+  border: 1px solid #2a2a2a;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+button:hover { background: #1b1b1b; }
+
+/* Keep default label tone (ui-pill will override when used) */
+label { opacity: .9; }
+
+/* Labels + Range + Select (unified look) */
+.ui-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: var(--btn-pad-y) var(--btn-pad-x);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  border: 1px solid var(--btn-border);
+  border-radius: var(--btn-radius);
+  box-shadow: var(--btn-shadow);
+  line-height: 1;
+  user-select: none;
+}
+.ui-pill .tag {
+  font-variant-numeric: tabular-nums;
+  opacity: .8;
+  padding: .15rem .5rem;
+  border-radius: 9999px;
+  background: rgba(255,255,255,.08);
+}
+
+/* hover/focus to match buttons */
+.ui-pill:hover { background: var(--btn-hover-bg); }
+.ui-pill:focus-within, .ui-pill:focus-visible {
+  outline: none;
+  box-shadow: var(--btn-shadow), var(--focus-ring);
+}
+
+/* Range inside pill */
+.ui-pill input[type="range"] {
+  appearance: none;
+  width: 180px;
+  background: transparent;
+}
+.ui-pill input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 9999px; background: rgba(255,255,255,.22);
+}
+.ui-pill input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px; height: 16px; margin-top: -6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,.35);
+}
+.ui-pill input[type="range"]::-moz-range-track {
+  height: 4px; border-radius: 9999px; background: rgba(255,255,255,.22);
+}
+.ui-pill input[type="range"]::-moz-range-thumb {
+  width: 16px; height: 16px; border: 0; border-radius: 50%; background: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,.35);
+}
+
+/* Select styled like a button */
+.ui-select {
+  appearance: none;
+  padding: var(--btn-pad-y) calc(var(--btn-pad-x) * 1.6) var(--btn-pad-y) var(--btn-pad-x);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  border: 1px solid var(--btn-border);
+  border-radius: var(--btn-radius);
+  box-shadow: var(--btn-shadow);
+  line-height: 1.1;
+  cursor: pointer;
+  background-image:
+    linear-gradient(transparent,transparent),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'><path d='M5 7l5 6 5-6' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right .6rem center;
+  background-size: 18px;
+}
+.ui-select:hover { background: var(--btn-hover-bg); }
+.ui-select:focus { outline: none; box-shadow: var(--btn-shadow), var(--focus-ring); }
+
+/* Toolbar layout utility */
+#ui .stack { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+
+/* ========== Utility ========== */
+video, canvas:not(#canvas), .webgazer-prediction-point { display: none !important; }
