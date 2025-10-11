@@ -4,15 +4,12 @@ import { colorFor } from "./color";
 const TAU = Math.PI * 2;
 
 function clearWithFade(ctx: CanvasRenderingContext2D, s: FrameState) {
-  // gentle motion blur instead of wiping to white
-  ctx.save();
-  ctx.globalCompositeOperation = "destination-out";
+  // gentle motion blur instead of wiping to black
   const base = 0.12 - s.amp * 0.08; // louder -> less clearing (longer trails)
   const strength = Math.max(0, Math.min(1, s.fadeStrength));
   const alpha = Math.max(0.02, base * (0.3 + strength * 0.7));
   ctx.fillStyle = `rgba(0,0,0,${alpha})`;
   ctx.fillRect(0, 0, s.width, s.height);
-  ctx.restore();
 }
 
 // --- Lissajous: x=sin(a t + δ), y=sin(b t)
