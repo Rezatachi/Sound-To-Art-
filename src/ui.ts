@@ -31,10 +31,15 @@ export function setupUI({
   btnSave.onclick  = onSave;
   btnClear.onclick = onClear;
 
-  noise.oninput = () => { noiseVal.textContent = noise.value; setNoiseGate(noise.valueAsNumber / 100); };
-  sens.oninput  = () => { sensVal.textContent  = (sens.valueAsNumber / 100).toFixed(2); setSensitivity(sens.valueAsNumber / 100); };
+  noise.oninput = () => { noiseVal.textContent = noise.value.padStart(2, '0') + '%'; setNoiseGate(noise.valueAsNumber / 100); };
+  sens.oninput  = () => { sensVal.textContent  = (sens.valueAsNumber / 100).toFixed(2) + '×'; setSensitivity(sens.valueAsNumber / 100); };
   fade.oninput  = () => { fadeVal.textContent  = (fade.valueAsNumber / 100).toFixed(2); setFadeStrength(fade.valueAsNumber / 100); };
 
   modeSel.onchange = () => setMode(modeSel.value as RenderMode);
   palSel.onchange  = () => setPalette(palSel.value as Palette);
+
+  // initialize sliders and displays
+  noise.dispatchEvent(new Event('input'));
+  sens.dispatchEvent(new Event('input'));
+  fade.dispatchEvent(new Event('input'));
 }
