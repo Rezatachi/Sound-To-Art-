@@ -31,7 +31,7 @@ export function setupUI({
   btnSave.onclick  = onSave;
   btnClear.onclick = onClear;
 
-  noise.oninput = () => { noiseVal.textContent = noise.value.padStart(2, '0') + '%'; setNoiseGate(noise.valueAsNumber / 100); };
+  noise.oninput = () => { noiseVal.textContent = noise.value + '%'; setNoiseGate(noise.valueAsNumber / 100); };
   sens.oninput  = () => { sensVal.textContent  = (sens.valueAsNumber / 100).toFixed(2) + '×'; setSensitivity(sens.valueAsNumber / 100); };
   fade.oninput  = () => { fadeVal.textContent  = (fade.valueAsNumber / 100).toFixed(2); setFadeStrength(fade.valueAsNumber / 100); };
 
