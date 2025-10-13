@@ -99,15 +99,25 @@ function renderWaveRibbons(ctx: CanvasRenderingContext2D, s: FrameState) {
 
 export const renderer: Renderer = {
   render(ctx, s) {
+    // Apply fade/clear without camera transform (full viewport)
     if (s.clearNow) {
       ctx.clearRect(0, 0, s.width, s.height);
     } else {
       clearWithFade(ctx, s);
     }
+
+    // Apply camera transform only for drawing content
+    ctx.save();
+    ctx.translate(s.camera.x, s.camera.y);
+    ctx.scale(s.camera.s, s.camera.s);
+    ctx.translate(-s.width / 2, -s.height / 2);
+
     switch (s.mode) {
       case "lissajous":    renderLissajous(ctx, s); break;
       case "harmonograph": renderHarmonograph(ctx, s); break;
       case "wave-ribbons": renderWaveRibbons(ctx, s); break;
     }
+
+    ctx.restore();
   }
 };

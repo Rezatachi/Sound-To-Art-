@@ -24,6 +24,7 @@ export interface FrameState {
   clearNow?: boolean;     // when true, perform a hard clear this frame
   sensitivity: number;    // 0.5..2 scale for amplitude responsiveness
   fadeStrength: number;   // 0..1 controls fade speed (1 = fast fade)
+  camera: Camera;         // pan (x,y) and zoom (s) state
 }
 
 export interface Renderer {
