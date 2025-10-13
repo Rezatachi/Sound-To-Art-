@@ -1,12 +1,16 @@
 import { renderer } from "./renderer";
 import { setupUI } from "./ui";
 import { AudioEngine } from "./audio";
+import { CameraController } from "./camera";
 import type { RenderMode, Palette, FrameState } from "./types";
 
 const canvas = document.getElementById("canvas") as HTMLCanvasElement;
 const ctx = canvas.getContext("2d")!;
 function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
 addEventListener("resize", resize); resize();
+
+// Initialize camera controller for pan/zoom
+const cameraController = new CameraController(canvas);
 
 // UI readouts
 const pillAmpValue = document.getElementById("pill-amp-value") as HTMLSpanElement;
@@ -91,7 +95,8 @@ function frame(tNow: number) {
     palette,
     clearNow: needsClear,
     sensitivity,
-    fadeStrength
+    fadeStrength,
+    camera: cameraController.cam
   };
 
   renderer.render(ctx, s);
