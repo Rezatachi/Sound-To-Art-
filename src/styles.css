@@ -59,6 +59,7 @@ button {
   transition: background 0.15s ease, border-color 0.15s ease;
 }
 button:hover { background: #1b1b1b; }
+/* !! ABE !! I JUST PICKED ARBITRARY COLORS; NEED YOU TO CHOOOOOSE */
 button.active {
   background: #1f2428;
   border-color: #4a9eff;
