@@ -49,7 +49,11 @@ setupUI({
   setMode: (m) => (mode = m),
   setPalette: (p) => (palette = p),
   setSensitivity: (v) => (sensitivity = v),
-  setFadeStrength: (v) => (fadeStrength = v)
+  setFadeStrength: (v) => (fadeStrength = v),
+  onCameraToggle: () => {
+    cameraController.enabled = !cameraController.enabled;
+    return cameraController.enabled;
+  }
 });
 
 // simple EMA smoothers so visuals are steady
