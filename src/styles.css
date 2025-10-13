@@ -56,8 +56,14 @@ button {
   border-radius: 10px;
   cursor: pointer;
   font-weight: 600;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 button:hover { background: #1b1b1b; }
+button.active {
+  background: #1f2428;
+  border-color: #4a9eff;
+  box-shadow: 0 0 0 1px #4a9eff inset, 0 2px 8px rgba(74, 158, 255, 0.15);
+}
 
 /* Keep default label tone (ui-pill will override when used) */
 label { opacity: .9; }
