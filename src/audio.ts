@@ -34,13 +34,18 @@ export class AudioEngine {
   async start() {
     if (this.running) return;
 
-    this.stream = await navigator.mediaDevices.getUserMedia({
-      audio: {
-        echoCancellation: false,
-        noiseSuppression: false,
-        autoGainControl: false,
-      },
-    });
+    try {
+      this.stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: false,
+          noiseSuppression: false,
+          autoGainControl: false,
+        },
+      });
+    } catch (err) {
+      console.error("Microphone access denied or unavailable:", err);
+      throw new Error("Could not access microphone. Please grant permission and try again.");
+    }
 
     this.ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
     this.srcNode = this.ctx.createMediaStreamSource(this.stream);

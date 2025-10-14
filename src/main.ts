@@ -28,7 +28,22 @@ let last = performance.now() / 1000;
 let needsClear = false;
 
 setupUI({
-  onStart: () => { running = true; audio.start(); },
+  onStart: async () => {
+    try {
+      await audio.start();
+      running = true;
+    } catch (err) {
+      alert(err instanceof Error ? err.message : "Failed to start microphone");
+      // Reset UI state if start failed
+      const btnStart = document.getElementById("btn-start") as HTMLButtonElement;
+      const btnStop = document.getElementById("btn-stop") as HTMLButtonElement;
+      const btnSave = document.getElementById("btn-save") as HTMLButtonElement;
+      btnStart.disabled = false;
+      btnStop.disabled = true;
+      btnSave.disabled = true;
+      btnStart.textContent = "Start Mic";
+    }
+  },
   onStop:  () => { running = false; audio.stop(); },
   onSave:  () => {
     const a = document.createElement("a");
