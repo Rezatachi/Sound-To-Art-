@@ -1,8 +1,9 @@
 import { renderer } from "./renderer";
 import { setupUI } from "./ui";
-import { AudioEngine } from "./audio";
+import { AudioEngine, getSceneAudioFrame } from "./audio"; // + getSceneAudioFrame
 import { CameraController } from "./camera";
-import type { RenderMode, Palette, FrameState } from "./types";
+import type { RenderMode, Palette, FrameState, AudioFrame } from "./types";
+
 
 const canvas = document.getElementById("canvas") as HTMLCanvasElement;
 const ctx = canvas.getContext("2d")!;
@@ -59,10 +60,8 @@ const hzAlpha = 0.18;
 const ampAlpha = 0.35;
 
 // Pull a single audio frame from the engine (returns zeros if engine gated/idle)
-function getLiveAudio(): { hz: number; amp: number } {
-  const frame = audio.sample(noiseGate);
-  if (!frame) return { hz: 0, amp: 0 };
-  return { hz: frame.dominantHz, amp: frame.rms };
+function getLiveAudioFrame(): AudioFrame | undefined {
+  return getSceneAudioFrame(audio, noiseGate);
 }
 
 function frame(tNow: number) {
@@ -73,15 +72,18 @@ function frame(tNow: number) {
 
   if (!running) return;
 
-  const { hz, amp } = getLiveAudio();
-  const gatedAmp = amp < noiseGate ? 0 : amp;
+  const a = getLiveAudioFrame();
+  const rawHz  = a?.dominantHz ?? 0;
+  const rawAmp = a?.rms ?? 0;
+
+  const gatedAmp = rawAmp < noiseGate ? 0 : rawAmp;
   const responsiveAmp = Math.min(1, gatedAmp * sensitivity);
 
   // smooth
   smoothAmp = smoothAmp + ampAlpha * (responsiveAmp - smoothAmp);
-  smoothHz  = hz > 0 ? (smoothHz + hzAlpha * (hz - smoothHz)) : smoothHz * 0.99;
+  smoothHz  = rawHz > 0 ? (smoothHz + hzAlpha * (rawHz - smoothHz)) : smoothHz * 0.99;
 
-  // update UI readouts
+  // UI readouts
   if (pillAmpValue) pillAmpValue.textContent = smoothAmp.toFixed(2);
   if (pillHzValue)  pillHzValue.textContent  = smoothAmp > 0 ? Math.round(smoothHz).toString() : "0";
 
@@ -96,7 +98,8 @@ function frame(tNow: number) {
     clearNow: needsClear,
     sensitivity,
     fadeStrength,
-    camera: cameraController.cam
+    camera: cameraController.cam,
+    audio: a && smoothAmp > 0 ? a : undefined,
   };
 
   renderer.render(ctx, s);

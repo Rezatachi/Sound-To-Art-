@@ -1,5 +1,14 @@
 import type { FrameState, Renderer } from "./types";
 import { colorFor } from "./color";
+import { Lissajous } from "./scenes/lissajous";
+import { SinusoidField } from "./scenes/sinefield";
+import { PauricStyleFlow } from "./scenes/pauric_style_flow";
+
+const sceneRegistry = {
+  lissajous: new Lissajous(),
+  sinefield: new SinusoidField(),
+  "pauric-style-flow":    new PauricStyleFlow(),
+} as const;
 
 const TAU = Math.PI * 2;
 
@@ -99,6 +108,12 @@ function renderWaveRibbons(ctx: CanvasRenderingContext2D, s: FrameState) {
 
 export const renderer: Renderer = {
   render(ctx, s) {
+    const scene = (sceneRegistry as any)[s.mode];
+    if (scene && s.audio) {
+      scene.update(s.audio, s.dt);
+      scene.render(ctx, s.width, s.height);
+      return; // don't overdraw with legacy renderer
+    }
     // Apply fade/clear without camera transform (full viewport)
     if (s.clearNow) {
       ctx.clearRect(0, 0, s.width, s.height);
