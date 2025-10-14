@@ -2,13 +2,13 @@ import type { AudioFeatureFrame } from "./types";
 
 /** Utility: map FFT bin index to Hz */
 function hzOfBin(i: number, sampleRate: number, fftSize: number) {
-    return (i * sampleRate) / fftSize;
-    }
+  return (i * sampleRate) / fftSize;
+}
 
 /** Simple one-pole smoother (exponential moving average) */
 function smooth(prev: number, next: number, alpha: number) {
-    return prev + (next - prev) * alpha;
-    }
+  return prev + (next - prev) * alpha;
+}
 
 export class AudioEngine {
   private ctx: AudioContext | null = null;

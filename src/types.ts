@@ -1,15 +1,15 @@
 export type AudioFeatureFrame = {
-    /** Root-mean-square amplitude, typically ~0..0.7 for mic speech */
-    rms: number;
-    /** Dominant frequency in Hz (rough, bin max of the FFT) */
-    dominantHz: number;
-    /** Centroid proxy 0..1 (weighted average bin index / N) */
-    centroid01: number;
-  };
-  
-  export type Camera = { x: number; y: number; s: number };
+  /** Root-mean-square amplitude, typically ~0..0.7 for mic speech */
+  rms: number;
+  /** Dominant frequency in Hz (rough, bin max of the FFT) */
+  dominantHz: number;
+  /** Centroid proxy 0..1 (weighted average bin index / N) */
+  centroid01: number;
+};
 
-  export type RenderMode = "lissajous" | "harmonograph" | "wave-ribbons";
+export type Camera = { x: number; y: number; s: number };
+
+export type RenderMode = "lissajous" | "harmonograph" | "wave-ribbons";
 export type Palette = "neon" | "pastel" | "mono" | "complementary" | "triadic";
 
 export interface FrameState {

@@ -59,7 +59,7 @@ function renderHarmonograph(ctx: CanvasRenderingContext2D, s: FrameState) {
     const t = s.t + u * tMax;
 
     const x = Math.sin(TAU * f1 * t) * Math.exp(-d1 * u);
-    const y = Math.sin(TAU * f2 * t + Math.PI/2) * Math.exp(-d2 * u);
+    const y = Math.sin(TAU * f2 * t + Math.PI / 2) * Math.exp(-d2 * u);
 
     const px = cx + scale * x;
     const py = cy + scale * y;
@@ -72,7 +72,7 @@ function renderHarmonograph(ctx: CanvasRenderingContext2D, s: FrameState) {
 function renderWaveRibbons(ctx: CanvasRenderingContext2D, s: FrameState) {
   const rows = 18;
   const margin = 24;
-  const innerH = s.height - margin*2;
+  const innerH = s.height - margin * 2;
   const rowH = innerH / rows;
   const baseFreq = (s.hz || 140) / 140; // ~1 near speech
   const speed = 0.6 + s.amp * 1.2;
