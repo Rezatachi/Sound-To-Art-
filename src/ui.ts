@@ -3,7 +3,7 @@ import type { RenderMode, Palette } from "./types";
 export function setupUI({
   onStart, onStop, onSave, onClear, setNoiseGate, setMode, setPalette, setSensitivity, setFadeStrength, onCameraToggle
 }: {
-  onStart: () => void;
+  onStart: () => void | Promise<void>;
   onStop: () => void;
   onSave: () => void;
   onClear: () => void;

@@ -2,13 +2,13 @@ import type { AudioFeatureFrame } from "./types";
 
 /** Utility: map FFT bin index to Hz */
 function hzOfBin(i: number, sampleRate: number, fftSize: number) {
-    return (i * sampleRate) / fftSize;
-    }
+  return (i * sampleRate) / fftSize;
+}
 
 /** Simple one-pole smoother (exponential moving average) */
 function smooth(prev: number, next: number, alpha: number) {
-    return prev + (next - prev) * alpha;
-    }
+  return prev + (next - prev) * alpha;
+}
 
 export class AudioEngine {
   private ctx: AudioContext | null = null;
@@ -34,13 +34,18 @@ export class AudioEngine {
   async start() {
     if (this.running) return;
 
-    this.stream = await navigator.mediaDevices.getUserMedia({
-      audio: {
-        echoCancellation: false,
-        noiseSuppression: false,
-        autoGainControl: false,
-      },
-    });
+    try {
+      this.stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: false,
+          noiseSuppression: false,
+          autoGainControl: false,
+        },
+      });
+    } catch (err) {
+      console.error("Microphone access denied or unavailable:", err);
+      throw new Error("Could not access microphone. Please grant permission and try again.");
+    }
 
     this.ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
     this.srcNode = this.ctx.createMediaStreamSource(this.stream);
